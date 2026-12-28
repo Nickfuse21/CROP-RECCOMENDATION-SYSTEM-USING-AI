@@ -1,86 +1,67 @@
-# Crop Recommendation System using Machine Learning
+# Crop Recommendation System
 
-This project is a Machine Learning-based Crop Recommendation System that suggests the most suitable crop based on soil nutrients and environmental conditions. The goal is to help in making data-driven agricultural decisions and reduce the risk of crop failure.
+Enter a soil test and the weather of the growing season, and get the three crops that fit the
+field best, with a factor by factor comparison. When the field is unlike anything in the data,
+the app says to ask an expert instead of naming a crop with false confidence.
 
----
+## Run it
 
-## Overview
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python app.py                                        # http://127.0.0.1:5000
+```
 
-Agriculture is highly dependent on soil quality and weather conditions. Choosing an unsuitable crop for a particular soil type can lead to low yield and financial loss.
+The model trains itself from `Data/crop_recommendation.csv` at start, in about a second.
 
-This system analyzes soil and climate parameters and predicts the most appropriate crop using machine learning models trained on historical data.
+Optional: set `OPENWEATHER_API_KEY` to fill in temperature and humidity from today's weather in
+an Indian town. That is one day's weather, so for a crop sown later type the season's average.
 
----
+## Answers
 
-## Input Features
+| status | meaning |
+| --- | --- |
+| `clear` | the field is like those in the data, and one crop has at least 70% of the vote |
+| `close` | the field is like those in the data, but no crop stands out |
+| `unfamiliar` | no field in the data is like this one, so the ranking is a guess |
 
-The model uses the following parameters:
+A random forest votes on the crop. It always votes for something, so a second check measures how
+far the field is from its nearest neighbours in the data. Further than 99% of the known fields
+are from theirs counts as unfamiliar.
 
-- Nitrogen (N)
-- Phosphorus (P)
-- Potassium (K)
-- Temperature
-- Humidity
-- Rainfall
-- Soil pH
+## Accuracy
 
-These factors directly influence crop growth and productivity.
+`python evaluate.py`, five-fold cross-validation on the 2,200 fields in the data:
 
----
+| | |
+| --- | --- |
+| first crop is the right one | 99.5% |
+| called `clear` | 96.3%, of which 99.9% right |
+| called `unfamiliar` | 1.1% |
+| random mixes of possible values called `unfamiliar` | 99.0% |
 
-## Workflow
+Read these with care. The data has 100 tidy examples for each of 22 crops, with little overlap
+between crops, so real fields will be harder. It knows nothing about price, water supply, soil
+type, pests or variety. Nitrogen, phosphorus and potassium must be on the same scale as in the
+data file, which does not name its unit. Use the result as a starting point, next to local advice.
 
-1. Load and explore the dataset.
-2. Perform data cleaning and preprocessing.
-3. Apply feature scaling where required.
-4. Train classification models.
-5. Evaluate model performance.
-6. Predict the most suitable crop for given input values.
+## API
 
----
+```bash
+curl -X POST localhost:5000/api/recommend -H 'Content-Type: application/json' \
+  -d '{"N":90,"P":42,"K":43,"temperature":20.9,"humidity":82,"ph":6.5,"rainfall":203}'
+```
 
-## Machine Learning Models Used
+Returns the `status` and three `crops`, each with its `score` and, per factor, the range where
+that crop grew and whether the field is `ok`, `low` or `high`. Unusable values get a 422 that
+names each one.
 
-- Random Forest Classifier
-- Decision Tree Classifier
-- Support Vector Machine (SVM)
+## Development
 
-Random Forest showed better overall performance compared to other models.
+```bash
+pip install -r requirements-dev.txt
+ruff check . && pytest
+```
 
----
-
-## Tech Stack
-
-**Programming Language**
-- Python
-
-**Libraries**
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Seaborn
-
----
-
-## Key Features
-
-- Machine learning-based crop prediction
-- Comparison of multiple classification models
-- Data preprocessing and feature scaling
-- Easy to extend for deployment
-
----
-
-## Future Improvements
-
-- Deploy as a web application
-- Integrate real-time weather data
-- Add fertilizer recommendation module
-- Improve accuracy with hyperparameter tuning
-
----
-
-## Conclusion
-
-This project demonstrates how machine learning can be applied in agriculture to support better crop selection decisions based on soil and environmental data.
+`notebook/` holds the first comparison of decision tree, naive Bayes, SVM, logistic regression
+and random forest.

@@ -6,3 +6,7 @@ TEST_Project/
 __pycache__/
 New Plant Diseases Dataset(Augmented)/
 Docs/
+.env
+.venv/
+.pytest_cache/
+.ruff_cache/

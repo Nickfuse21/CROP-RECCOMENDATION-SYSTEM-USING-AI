@@ -1,0 +1,56 @@
+:root { --soil:#2a1a12; --clay:#4a3022; --sand:#e9d9c0; --page:#fbf7ef; --ink:#261a13; --soft:#6d5a4c; --leaf:#2f6b2a; --leaf-soft:#b9d3a3; --rust:#b23c17; color-scheme:light }
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; display:grid; grid-template-columns:minmax(340px,440px) 1fr; background:var(--page); color:var(--ink); font:16px/1.5 "Trebuchet MS","Segoe UI",sans-serif }
+h1 { font-size:34px; line-height:1.1; margin:0 0 10px; text-wrap:balance }
+p { margin:0 }
+input, button { font:inherit; min-width:0 }
+button { cursor:pointer }
+button:disabled { opacity:.6; cursor:progress }
+
+form { background:var(--soil); color:var(--sand); padding:44px 36px; --focus:#fff }
+.lead { margin-bottom:26px }
+.inputs { display:grid; grid-template-columns:1fr 1fr; gap:14px 16px }
+label { display:block; margin-bottom:5px; font-size:15px }
+label span { opacity:.75 }
+form input { width:100%; padding:10px 12px; border:1px solid #8a6c57; border-radius:4px; background:var(--clay); color:#fff }
+form input[aria-invalid=true] { border-color:#ffb08f }
+form input::placeholder { color:#c2a78f }
+.error { color:#ffc4ab; font-size:14px }
+.error:not(:empty) { margin-top:4px }
+.town { margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid #6b4c3a }
+.town div { display:flex; gap:8px }
+.town button, .go { border:0; border-radius:4px; background:var(--sand); color:var(--soil); font-weight:700; padding:10px 16px; white-space:nowrap; flex-shrink:0 }
+.go { width:100%; margin-top:22px; padding:14px; font-size:18px }
+.examples { margin-top:18px; font-size:15px; line-height:2 }
+.examples button { border:0; background:none; color:#fff; text-decoration:underline; padding:4px 0; margin-right:12px }
+:focus-visible { outline:3px solid var(--focus,var(--leaf)); outline-offset:2px }
+
+main { padding:44px clamp(20px,5vw,72px); max-width:940px; width:100% }
+.empty { color:var(--soft); max-width:34ch; font-size:19px; padding-top:6px }
+.verdict { font-size:34px; line-height:1.12; margin:0 0 8px; text-wrap:balance }
+.why { max-width:62ch; margin-bottom:26px }
+.warn .verdict { color:var(--rust) }
+.crops { display:flex; border-bottom:2px solid var(--ink); flex-wrap:wrap }
+.crops button { flex:1; text-align:left; border:0; background:none; color:var(--soft); padding:12px 14px; border-radius:6px 6px 0 0 }
+.crops button[aria-pressed=true] { background:var(--ink); color:#fff }
+.crops b { display:block; font-size:20px; line-height:1.2 }
+.crops b::first-letter { text-transform:uppercase }
+.legend { color:var(--soft); font-size:15px; margin:18px 0 6px }
+.legend i { display:inline-block; vertical-align:middle; margin-right:4px }
+.legend .band { width:22px; height:10px; position:static }
+.legend .dot { width:12px; height:12px; position:static; margin-left:12px }
+.row { display:grid; grid-template-columns:110px 1fr 190px; gap:18px; align-items:center; padding:11px 0; border-bottom:1px solid #e6dccb }
+.track { position:relative; height:10px; background:#ebe2d2; border-radius:5px }
+.band { position:absolute; top:0; height:100%; background:var(--leaf-soft); border-radius:5px; min-width:4px }
+.dot { position:absolute; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:var(--leaf); border:2px solid var(--page) }
+.legend .dot { margin:0 4px 0 12px }
+.off .dot { background:var(--rust); border-radius:2px }
+.off .says { color:var(--rust); font-weight:700 }
+.says { font-size:15px }
+@media (max-width:860px) {
+  body { display:block }
+  form, main { padding:28px 20px }
+  h1, .verdict { font-size:28px }
+  .row { grid-template-columns:1fr auto; gap:8px 12px }
+  .row .track { grid-row:2; grid-column:1/-1 }
+}
