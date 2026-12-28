@@ -1,10 +1,6 @@
-numpy
-pandas
-Flask
-scikit-learn
--f https://download.pytorch.org/whl/torch_stable.html
-torch==1.8.1+cpu 
-torchvision==0.9.1+cpu
-requests
-Pillow
-gunicorn == 20.0.4
+flask>=3.0,<4
+gunicorn>=22
+numpy>=1.26
+pandas>=2.2
+requests>=2.32
+scikit-learn>=1.5
